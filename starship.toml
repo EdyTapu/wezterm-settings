@@ -1,0 +1,31 @@
+# ~/.config/starship.toml  -  minimal: "folder  branch" then a "›" prompt
+# Uses no Nerd-Font glyphs, so nothing renders as boxes.
+
+add_newline = true
+
+format = """
+$directory$git_branch$git_status$line_break$character"""
+
+[directory]
+style = "bold #f38ba8"        # salmon
+truncate_to_repo = true
+format = "[$path]($style) "
+
+[git_branch]
+symbol = ""                   # no icon
+style = "#9399b2"             # muted gray
+format = "[$branch]($style) "
+
+[git_status]
+style = "#9399b2"
+format = "([$all_status$ahead_behind]($style) )"
+
+[character]
+success_symbol = "[›](bold #89b4fa)"   # soft blue
+error_symbol = "[›](bold #f38ba8)"     # salmon on last-command error
+
+[conda]
+ignore_base = true            # hide the (base) env
+
+[python]
+disable = true
